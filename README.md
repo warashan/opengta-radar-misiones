@@ -2,6 +2,17 @@
 
 Variante de [OpenGTA](https://github.com/emdzej/opengta) para jugar al primer Grand Theft Auto con un radar integrado al HUD. El proyecto empezó con una idea sencilla: encontrar el teléfono o el taller sin perderse por Liberty City.
 
+## Capturas
+
+![Partida en Liberty City con el radar en la esquina inferior derecha y un mensaje de misión en español](docs/capturas/juego-liberty-city.png)
+
+*Partida en Liberty City: el radar aparece junto a los mensajes de misión.*
+
+![Detalle del minimapa circular con la ruta celeste y el objetivo en amarillo](docs/capturas/radar-ruta.png)
+
+*Detalle del radar: la línea celeste indica la ruta y el icono amarillo marca el objetivo.*
+
+
 ## Qué incluye
 
 - **Radar de misiones:** muestra los objetivos que conoce el juego. La línea celeste sigue calles y calcula rutas distintas a pie y al volante. Si no hay un destino claro, no inventa una ruta.
