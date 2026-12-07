@@ -21,6 +21,9 @@ Variante de [OpenGTA](https://github.com/emdzej/opengta) para jugar al primer Gr
 
 ## Cómo jugar
 
+Descarga el ZIP para Windows x64 desde [Releases](https://github.com/warashan/opengta-radar-misiones/releases), extráelo y abre **Jugar.cmd**. La primera vez te pedirá la carpeta de tu copia de GTA. El ZIP trae el módulo y el runner; no incluye el juego original.
+
+Si prefieres usar el runner desde la terminal:
 Necesitas el [runner gasm 0.6.0](https://github.com/emdzej/gasm/releases/tag/0.6.0), el módulo compilado y una copia compatible de **GTA para Windows** obtenida por tu cuenta. El módulo puede leer una instalación con `GTADATA` o una carpeta con `data1.cab` y `data2.cab`. Consulta la [guía de datos de OpenGTA](https://opengta.emdzej.pl/guide/game-data) si tu copia no arranca.
 
 Ejemplo en PowerShell, desde la carpeta del runner:
