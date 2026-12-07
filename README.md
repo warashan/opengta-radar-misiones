@@ -15,7 +15,7 @@ Variante de [OpenGTA](https://github.com/emdzej/opengta) para jugar al primer Gr
 
 ## Qué incluye
 
-- **Radar de misiones:** muestra los objetivos que conoce el juego. La línea celeste sigue calles y calcula rutas distintas a pie y al volante. Si no hay un destino claro, no inventa una ruta.
+- **Radar de misiones:** muestra los objetivos que conoce el juego. La línea celeste sigue calles y calcula rutas distintas a pie y al volante. Desde la v1.0.1, prioriza la distancia dentro de las rutas transitables y usa los giros y el tipo de vía para desempatar. Si no hay un destino claro, no inventa una ruta.
 - **Audio posicional:** conserva música y voces y sitúa efectos como pasos, disparos y motores respecto al jugador.
 - **Guardado rápido:** `Mayús + F5` guarda un punto de la partida actual; `Mayús + F9` lo recupera. `F5` sin Mayús sigue cambiando la radio. El punto rápido no reemplaza el guardado normal.
 

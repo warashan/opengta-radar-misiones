@@ -4,7 +4,11 @@
 #include <string.h>
 
 enum { STATES = MAP_W*MAP_H*MAP_Z*4, LIMIT = 55000 };
-static int costs[STATES], parent[STATES], where[STATES], heap[STATES+1], top;
+/* For the HUD, distance dominates the combined lane/surface/turn preference
+   of any simple path. Keep the original strict lane graph for its callers. */
+#define DISTANCE_UNIT ((uint64_t)STATES * 80u + 1u)
+static uint64_t costs[STATES], step_cost;
+static int parent[STATES], where[STATES], heap[STATES+1], top;
 static RadarTile dest, origin;
 static const int dx[4]={0,0,-1,1},dy[4]={-1,1,0,0};
 static bool inside(RadarTile p){return (unsigned)p.x<MAP_W&&(unsigned)p.y<MAP_H&&(unsigned)p.z<MAP_Z;}
@@ -53,8 +57,8 @@ bool radar_route_goal(const Map *m,int32_t x,int32_t y,int32_t z,RadarTile *out)
     return radar_snap_road(m,x,y,z+0x400000,out);
 }
 
-static int key(int s){return costs[s]+10*dist(tile(s),dest);}
-static bool earlier(int a,int b){int k=key(a),l=key(b);return k<l || (k==l && costs[a]>costs[b]);}
+static uint64_t key(int s){return costs[s]+step_cost*dist(tile(s),dest);}
+static bool earlier(int a,int b){uint64_t k=key(a),l=key(b);return k<l || (k==l && costs[a]>costs[b]);}
 static void put(int s){
     int p=where[s];
     if(!p)p=++top;
@@ -75,7 +79,7 @@ static bool find_route(const Map *m,RadarTile from,RadarTile goal,RadarPath *out
     out->length=0;
     if(!m || (mode ? (!public_surface(m,from)||!public_surface(m,goal)) :
                     (!road(bits(m,from))||!road(bits(m,goal)))))return false;
-    dest=goal;origin=from;top=0;
+    dest=goal;origin=from;top=0;step_cost=mode ? DISTANCE_UNIT : 10;
     memset(costs,0,sizeof costs);memset(where,0,sizeof where);
     for(int k=0;k<4;k++){int s=id(from,k);costs[s]=1;parent[s]=-1;put(s);}
     int end=-1;
@@ -115,7 +119,8 @@ static bool find_route(const Map *m,RadarTile from,RadarTile goal,RadarPath *out
             }
             int turn=k==old?0:k==(old^1)?18:6;
             if(mode==1)turn/=3;
-            int ns=id(n,k),g=costs[s]+10+surcharge+turn;
+            int ns=id(n,k);
+            uint64_t g=costs[s]+step_cost+surcharge+turn;
             if(!costs[ns]||g<costs[ns]){costs[ns]=g;parent[ns]=s;put(ns);}
         }
     }

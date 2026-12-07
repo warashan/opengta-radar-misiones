@@ -61,5 +61,18 @@ int main(void){
  assert(radar_route_anchor(&map,10<<22,10<<22,2<<22,&snap)&&snap.z==3);
  road_data[2][10][10]=0x50;
  assert(!radar_find_practical_route(&map,(RadarTile){10,10,3},(RadarTile){25,10,3},false,&p));
+ /* Near an objective a short paved approach beats a longer drive
+    even when the old scoring favored the all-road detour. */
+ memset(road_data,0,sizeof road_data);
+ for(int x=20;x<=25;x++){
+   road_data[3][20][x]=0x30;
+   set(x,21,3,15);
+ }
+ set(20,20,3,15); set(25,20,3,15);
+ assert(radar_find_practical_route(&map,(RadarTile){20,20,3},(RadarTile){25,20,3},true,&p));
+ assert(p.length==6);
+ for(int i=0;i<p.length;i++)assert(p.tile[i].y==20);
+ road_data[3][20][22]=0x10;
+ assert(radar_find_practical_route(&map,(RadarTile){20,20,3},(RadarTile){25,20,3},true,&p)&&p.length==8);
  puts("PASS: sentido vial, desvio por edificacion, cruces a distinto nivel, rampa, prioridad de giros, dibujo y retiro.");
 }
